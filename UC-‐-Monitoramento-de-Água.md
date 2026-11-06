@@ -1,6 +1,6 @@
 # Pacote Monitoramento de Água (UC03–UC11)
 
-[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagrama-de-Casos-de-Uso)
+[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
 As descrições seguem o template da disciplina. Os fluxos alternativos (FA) indicam o passo de origem e o de retorno.
 
