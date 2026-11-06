@@ -4,7 +4,7 @@
 
 O diagrama tem uma fronteira chamada "Ciclo Azul", com 4 pacotes dentro e 8 atores fora, e usa 5 tipos de relação. O código PlantUML no fim da página já foi renderizado e validado. Quem preferir desenhar à mão, no StarUML ou no draw.io, pode seguir o roteiro abaixo.
 
-![Diagrama de Casos de Uso do Ciclo Azul](ciclo-azul-casos-de-uso.png)
+<img width="3968" height="794" alt="Diagrama de Casos de Uso do Ciclo Azul" src="https://github.com/user-attachments/assets/7a0b49eb-7cbd-41b9-be37-860502512952" />
 
 > A imagem foi gerada pelo layout automático do PlantUML, que cruza algumas linhas do Gestor Ambiental. Para a entrega final, vale reorganizar o desenho seguindo o roteiro.
 
