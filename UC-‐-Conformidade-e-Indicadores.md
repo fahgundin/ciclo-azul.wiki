@@ -1,6 +1,6 @@
 # Pacote Conformidade e Indicadores (UC19–UC20)
 
-[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Casos-de-Uso)
+[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
 As descrições seguem o template da disciplina. Cada fluxo alternativo (FA) indica o passo de origem e o passo de retorno.
 
