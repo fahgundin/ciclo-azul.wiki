@@ -56,31 +56,36 @@ Cole o código em [plantuml.com/plantuml](https://www.plantuml.com/plantuml) ou 
 @startuml ciclo-azul-casos-de-uso
 top to bottom direction
 skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 60
 skinparam usecase {
   BackgroundColor #EAF4FB
   BorderColor #2B6CB0
 }
 
+' ---------- Linha de cima: perfis humanos ----------
 actor "Usuário" as Usuario
 actor "Administrador" <<admin>> as Admin
 actor "Operador" as Operador
-actor "Sensor IoT" <<system>> as Sensor
 actor "Gestor Ambiental" as Gestor
 actor "Diretoria" as Diretoria
-actor "Tempo" <<system>> as Tempo
-actor "Keycloak" <<service>> as Keycloak
 
 Usuario <|-- Admin
 Usuario <|-- Operador
 Usuario <|-- Gestor
 Usuario <|-- Diretoria
 
+' ordem horizontal dos perfis
+Operador -[hidden]right- Gestor
+Gestor -[hidden]right- Diretoria
+Diretoria -[hidden]right- Admin
+
 rectangle "Ciclo Azul" {
-  package "Acesso" {
+  package "Acesso" as PA {
     usecase "UC01 Autenticar-se" as UC01
     usecase "UC02 Gerenciar Usuários\ne Perfis" <<CRUD>> as UC02
   }
-  package "Monitoramento de Água" {
+  package "Monitoramento de Água" as PM {
     usecase "UC03 Vincular Sensor IoT" as UC03
     usecase "UC04 Registrar Leitura\nde Consumo" as UC04
     usecase "UC05 Enviar Leitura\nAutomática" as UC05
@@ -91,7 +96,7 @@ rectangle "Ciclo Azul" {
     usecase "UC10 Consultar Oportunidades\nde Reuso" <<relatório>> as UC10
     usecase "UC11 Aplicar Oportunidade\nde Reuso" as UC11
   }
-  package "Resíduos" {
+  package "Resíduos" as PR {
     usecase "UC12 Cadastrar Tipo\nde Resíduo" <<CRUD>> as UC12
     usecase "UC13 Registrar Lote\nde Resíduo" as UC13
     usecase "UC14 Registrar Destinação\nde Lote" as UC14
@@ -100,40 +105,48 @@ rectangle "Ciclo Azul" {
     usecase "UC17 Consultar Destinações" as UC17
     usecase "UC18 Verificar Prazos\nde Destinação" as UC18
   }
-  package "Conformidade e Indicadores" {
+  package "Conformidade e Indicadores" as PC {
     usecase "UC19 Gerar Relatório\nde Conformidade" <<relatório>> as UC19
     usecase "UC20 Visualizar Dashboard\nde KPIs" <<relatório>> as UC20
   }
 }
 
+' ---------- Linha de baixo: atores não humanos ----------
+actor "Keycloak" <<service>> as Keycloak
+actor "Sensor IoT" <<system>> as Sensor
+actor "Tempo" <<system>> as Tempo
+
+' Associações: perfis (em cima) --> casos de uso (embaixo)
 Usuario -- UC01
-UC01 -- Keycloak
 Admin -- UC02
-UC02 -- Keycloak
 Admin -- UC03
 Operador -- UC03
-Sensor -- UC05
 Operador -- UC06
 Operador -- UC07
-UC07 -- Gestor
-UC08 -- Gestor
-UC09 -- Gestor
 Operador -- UC09
-UC10 -- Gestor
-UC12 -- Gestor
-UC13 -- Gestor
-UC14 -- Gestor
-UC16 -- Gestor
-UC17 -- Gestor
-UC17 -- Diretoria
-Tempo -- UC18
-UC18 -- Gestor
-UC19 -- Gestor
-UC20 -- Diretoria
+Gestor -- UC07
+Gestor -- UC08
+Gestor -- UC09
+Gestor -- UC10
+Gestor -- UC12
+Gestor -- UC13
+Gestor -- UC14
+Gestor -- UC16
+Gestor -- UC17
+Gestor -- UC18
+Gestor -- UC19
+Diretoria -- UC17
+Diretoria -- UC20
 
+' Associações: casos de uso --> atores não humanos (embaixo)
+UC01 -- Keycloak
+UC02 -- Keycloak
+UC05 -- Sensor
+UC18 -- Tempo
+
+' Generalização e dependências
 UC04 <|-- UC05
 UC04 <|-- UC06
-
 UC14 ..> UC15 : <<include>>
 UC09 ..> UC04 : <<extend>>
 UC11 ..> UC10 : <<extend>>
