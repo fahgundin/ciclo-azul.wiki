@@ -1,6 +1,6 @@
 # Pacote Acesso (UC01–UC02)
 
-[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagrama-de-Casos-de-Uso)
+[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
 As descrições seguem o template da disciplina: Nome, Ator, Gatilho, Pré-condição, Fluxo Principal, Pós-condição, Fluxos Alternativos, Estereótipos/Include/Extend/Generalização, Regras e Referências. Os campos opcionais sem conteúdo foram omitidos. Cada fluxo alternativo (FA) indica o passo de origem e o passo de retorno.
 
