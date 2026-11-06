@@ -1,6 +1,6 @@
 # Pacote Resíduos (UC12–UC18)
 
-[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagrama-de-Casos-de-Uso)
+[← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
 As descrições seguem o template da disciplina. Em cada fluxo alternativo (FA) estão indicados o passo de origem e o passo de retorno.
 
