@@ -1,0 +1,91 @@
+@startuml ciclo-azul-casos-de-uso
+left to right direction
+skinparam shadowing false
+skinparam nodesep 14
+skinparam ranksep 70
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #2B6CB0
+  FontSize 12
+}
+skinparam package {
+  BorderColor #2B6CB0
+  FontSize 13
+}
+
+actor "Usuário" as Usuario
+actor "Administrador" <<admin>> as Admin
+actor "Operador" <<primary>> as Operador
+actor "Gestor Ambiental" <<primary>> as Gestor
+actor "Diretoria" <<primary>> as Diretoria
+
+Usuario <|-- Admin
+Usuario <|-- Operador
+Usuario <|-- Gestor
+Usuario <|-- Diretoria
+
+rectangle "Ciclo Azul" {
+  package "Acesso" as PA {
+    usecase "UC01 Autenticar-se" as UC01
+    usecase "UC02 Gerenciar Usuários\ne Perfis" <<CRUD>> as UC02
+  }
+  package "Monitoramento de Água" as PM {
+    usecase "UC03 Vincular Sensor IoT" as UC03
+    usecase "//UC04 Registrar Leitura//\n//de Consumo//" as UC04
+    usecase "UC05 Enviar Leitura\nAutomática" as UC05
+    usecase "UC06 Registrar Leitura\nManual" as UC06
+    usecase "UC07 Monitorar Consumo\nem Tempo Real" as UC07
+    usecase "UC08 Definir Limites\nde Consumo" <<CRUD>> as UC08
+    usecase "UC09 Alertar Limite\nUltrapassado" as UC09
+    usecase "UC10 Consultar Oportunidades\nde Reuso" <<relatório>> as UC10
+  }
+  package "Resíduos" as PR {
+    usecase "UC11 Cadastrar Tipo\nde Resíduo" <<CRUD>> as UC11
+    usecase "UC12 Registrar Lote\nde Resíduo" as UC12
+    usecase "UC13 Registrar Destinação\nde Lote" as UC13
+    usecase "UC14 Anexar Comprovante" as UC14
+    usecase "UC15 Confirmar Destinação\nde Resíduo Perigoso" as UC15
+    usecase "UC16 Consultar Destinações" as UC16
+    usecase "UC17 Verificar Prazos\nde Destinação" as UC17
+  }
+  package "Conformidade e Indicadores" as PC {
+    usecase "UC18 Gerar Relatório\nde Conformidade" <<relatório>> as UC18
+    usecase "UC19 Visualizar Dashboard\nde KPIs" <<relatório>> as UC19
+  }
+}
+
+actor "Keycloak" <<service>> as Keycloak
+actor "Sensor IoT" <<system>> as Sensor
+actor "Tempo" <<system>> as Tempo
+
+Usuario -- UC01
+Admin -- UC02
+Operador -- UC03
+Operador -- UC06
+Operador -- UC07
+Operador -- UC09
+Gestor -- UC08
+Gestor -- UC09
+Gestor -- UC10
+Gestor -- UC11
+Gestor -- UC12
+Gestor -- UC13
+Gestor -- UC15
+Gestor -- UC16
+Gestor -- UC17
+Gestor -- UC18
+Diretoria -- UC16
+Diretoria -- UC19
+
+UC01 -- Keycloak
+UC02 -- Keycloak
+UC05 -- Sensor
+UC17 -- Tempo
+
+UC04 <|-- UC05
+UC04 <|-- UC06
+UC13 ..> UC14 : <<include>>
+UC09 ..> UC04 : <<extend>>
+UC15 ..> UC13 : <<extend>>
+@enduml

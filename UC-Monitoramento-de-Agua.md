@@ -1,4 +1,4 @@
-# Pacote Monitoramento de Água (UC03–UC11)
+# Pacote Monitoramento de Água (UC03–UC10)
 
 [← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
@@ -6,13 +6,13 @@ As descrições seguem o template da disciplina. Os fluxos alternativos (FA) ind
 
 ## UC03 — Vincular Sensor IoT
 
-- **Ator:** Operador, Administrador.
+- **Ator:** Operador.
 - **Gatilho:** um sensor novo foi instalado em uma unidade de refrigeração.
-- **Pré-condição:** ator autenticado.
+- **Pré-condição:** Operador autenticado.
 - **Fluxo principal:**
-  1. O ator seleciona "Sensores" e depois "Vincular sensor".
+  1. O Operador seleciona "Sensores" e depois "Vincular sensor".
   2. O sistema pede o identificador do sensor e a unidade.
-  3. O ator informa os dados e confirma.
+  3. O Operador informa os dados e confirma.
   4. O sistema valida o identificador.
   5. O sistema registra o sensor como "Conectado" e passa a aceitar as leituras dele.
 - **Pós-condição:** sensor vinculado à unidade.
@@ -67,13 +67,13 @@ Caso de uso geral que registra um valor de consumo de água (litros) associado a
 
 ## UC07 — Monitorar Consumo em Tempo Real
 
-- **Ator:** Operador, Gestor Ambiental.
-- **Gatilho:** o ator quer acompanhar o consumo das unidades.
-- **Pré-condição:** ator autenticado.
+- **Ator:** Operador.
+- **Gatilho:** o Operador quer acompanhar o consumo das unidades.
+- **Pré-condição:** Operador autenticado.
 - **Fluxo principal:**
-  1. O ator seleciona "Água".
+  1. O Operador seleciona "Água".
   2. O sistema exibe as unidades com o consumo atual e o horário da última leitura.
-  3. O ator seleciona uma unidade.
+  3. O Operador seleciona uma unidade.
   4. O sistema exibe o painel da unidade e atualiza o valor a cada nova leitura recebida.
 - **Fluxos alternativos:**
   - FA1 – Unidade sem leitura há mais de 15 minutos (passos 2 e 4): o sistema sinaliza a unidade como "Sem dados recentes" e o fluxo continua.
@@ -130,20 +130,4 @@ Caso de uso geral que registra um valor de consumo de água (litros) associado a
 - **Fluxos alternativos:**
   - FA1 – Histórico insuficiente (passo 2): o sistema informa que não há histórico suficiente para gerar recomendações; encerra.
 - **Estereótipo:** «relatório».
-- **Ponto de extensão:** "ao consultar uma oportunidade" (passo 4), usado por UC11.
 - **Referências:** R02, HU05; tela #44.
-
-## UC11 — Aplicar Oportunidade de Reuso
-
-- **Ator:** Gestor Ambiental.
-- **Gatilho:** o gestor decide adotar uma das oportunidades sugeridas.
-- **Fluxo principal:**
-  1. O Gestor seleciona "Aplicar" na oportunidade aberta.
-  2. O sistema pede a data de início e uma observação.
-  3. O Gestor confirma.
-  4. O sistema marca a oportunidade como "Aplicada" e passa a acompanhar a economia real.
-- **Pós-condição:** oportunidade aplicada; a economia passa a contar nos KPIs (UC20).
-- **Fluxos alternativos:**
-  - FA1 – Descartar oportunidade (passo 1): o Gestor informa o motivo; o sistema marca a oportunidade como "Descartada" e encerra.
-- **Extend:** estende UC10, no ponto "ao consultar uma oportunidade".
-- **Referências:** R02; permissão `insights.apply` no frontend.

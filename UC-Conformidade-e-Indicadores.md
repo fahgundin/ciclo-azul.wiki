@@ -1,10 +1,10 @@
-# Pacote Conformidade e Indicadores (UC19–UC20)
+# Pacote Conformidade e Indicadores (UC18–UC19)
 
 [← Casos de Uso](Casos-de-Uso) · [Diagrama](Diagramas-de-Caso-de-Uso)
 
 As descrições seguem o template da disciplina. Cada fluxo alternativo (FA) indica o passo de origem e o passo de retorno.
 
-## UC19 — Gerar Relatório de Conformidade
+## UC18 — Gerar Relatório de Conformidade
 
 - **Ator:** Gestor Ambiental.
 - **Gatilho:** prazo de prestação de contas a um órgão fiscalizador.
@@ -22,7 +22,7 @@ As descrições seguem o template da disciplina. Cada fluxo alternativo (FA) ind
 - **Estereótipo:** «relatório».
 - **Referências:** R09, HU09; tela #42.
 
-## UC20 — Visualizar Dashboard de KPIs
+## UC19 — Visualizar Dashboard de KPIs
 
 - **Ator:** Diretoria.
 - **Gatilho:** acompanhamento periódico dos resultados ambientais.
