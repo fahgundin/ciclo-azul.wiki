@@ -19,9 +19,9 @@ A notação segue a página [Diagramas de Casos de Uso](https://sites.google.com
 
 ## Roteiro para desenhar
 
-1. **Fronteira:** desenhe um retângulo grande com "Ciclo Azul" no topo. Dentro dele vão 4 pacotes (pasta), um embaixo do outro: Acesso, Monitoramento de Água, Resíduos e Conformidade e Indicadores.
-2. **Atores humanos à esquerda:** coloque o Usuário na ponta e, ao lado dele, Administrador, Operador, Gestor Ambiental e Diretoria. Ligue os quatro perfis ao Usuário com uma seta de triângulo vazado que aponta para o Usuário (generalização).
-3. **Atores não humanos à direita:** Keycloak junto do pacote Acesso, Sensor IoT junto do pacote Monitoramento de Água e Tempo junto do pacote Resíduos.
+1. **Fronteira:** desenhe um retângulo grande com "Ciclo Azul" no topo. Dentro dele vão 4 pacotes (pasta), um embaixo do outro: Monitoramento de Água, Resíduos, Acesso e Conformidade e Indicadores.
+2. **Atores humanos à esquerda:** coloque o Usuário na ponta e, ao lado dele, Operador, Gestor Ambiental, Administrador e Diretoria. Ligue os quatro perfis ao Usuário com uma seta de triângulo vazado que aponta para o Usuário (generalização).
+3. **Atores não humanos:** Sensor IoT à direita do pacote Monitoramento de Água; Keycloak e Tempo embaixo da fronteira, perto dos pacotes Acesso e Resíduos.
 4. **Elipses por pacote:**
    - Acesso: UC01 e UC02.
    - Monitoramento de Água: UC03, UC07, UC08, UC09 e UC10. UC04 (em itálico) com UC05 e UC06 abaixo dele.
@@ -59,6 +59,8 @@ A notação segue a página [Diagramas de Casos de Uso](https://sites.google.com
 ## Código PlantUML
 
 Cole o código em [plantuml.com/plantuml](https://www.plantuml.com/plantuml) ou use a extensão PlantUML do VS Code. O mesmo código está no arquivo [ciclo-azul-casos-de-uso.puml](https://raw.githubusercontent.com/wiki/fahgundin/ciclo-azul/ciclo-azul-casos-de-uso.puml).
+
+> **Cuidado ao mexer no layout:** no modo `left to right direction`, o PlantUML gira as dicas de direção (`-up-`, `-down-`, `-left-`, `-right-`). Além disso, em alguns arranjos ele corta as linhas dos atores na borda da fronteira "Ciclo Azul". Se isso acontecer depois de uma mudança, desfaça a mudança e confira a imagem inteira.
 
 ```plantuml
 @startuml ciclo-azul-casos-de-uso
@@ -106,9 +108,9 @@ rectangle "Ciclo Azul" {
   package "Resíduos" as PR {
     usecase "UC11 Cadastrar Tipo\nde Resíduo" <<CRUD>> as UC11
     usecase "UC12 Registrar Lote\nde Resíduo" as UC12
+    usecase "UC15 Confirmar Destinação\nde Resíduo Perigoso" as UC15
     usecase "UC13 Registrar Destinação\nde Lote" as UC13
     usecase "UC14 Anexar Comprovante" as UC14
-    usecase "UC15 Confirmar Destinação\nde Resíduo Perigoso" as UC15
     usecase "UC16 Consultar Destinações" as UC16
     usecase "UC17 Verificar Prazos\nde Destinação" as UC17
   }
@@ -146,10 +148,10 @@ UC02 -- Keycloak
 UC05 -- Sensor
 UC17 -- Tempo
 
-UC04 <|-- UC05
-UC04 <|-- UC06
-UC13 ..> UC14 : <<include>>
-UC09 ..> UC04 : <<extend>>
-UC15 ..> UC13 : <<extend>>
+UC06 -down-|> UC04
+UC05 -up-|> UC04
+UC13 .down.> UC14 : <<include>>
+UC09 .down.> UC04 : <<extend>>
+UC15 .left.> UC13 : <<extend>>
 @enduml
 ```

@@ -43,9 +43,9 @@ rectangle "Ciclo Azul" {
   package "Resíduos" as PR {
     usecase "UC11 Cadastrar Tipo\nde Resíduo" <<CRUD>> as UC11
     usecase "UC12 Registrar Lote\nde Resíduo" as UC12
+    usecase "UC15 Confirmar Destinação\nde Resíduo Perigoso" as UC15
     usecase "UC13 Registrar Destinação\nde Lote" as UC13
     usecase "UC14 Anexar Comprovante" as UC14
-    usecase "UC15 Confirmar Destinação\nde Resíduo Perigoso" as UC15
     usecase "UC16 Consultar Destinações" as UC16
     usecase "UC17 Verificar Prazos\nde Destinação" as UC17
   }
@@ -83,9 +83,9 @@ UC02 -- Keycloak
 UC05 -- Sensor
 UC17 -- Tempo
 
-UC04 <|-- UC05
-UC04 <|-- UC06
-UC13 ..> UC14 : <<include>>
-UC09 ..> UC04 : <<extend>>
-UC15 ..> UC13 : <<extend>>
+UC06 -down-|> UC04
+UC05 -up-|> UC04
+UC13 .down.> UC14 : <<include>>
+UC09 .down.> UC04 : <<extend>>
+UC15 .left.> UC13 : <<extend>>
 @enduml
