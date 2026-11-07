@@ -9,7 +9,7 @@ O Ciclo Azul tem **20 casos de uso**, organizados em 4 pacotes, que cobrem os 10
 
 | Página | Conteúdo |
 | --- | --- |
-| [Diagrama de Casos de Uso](Diagrama-de-Casos-de-Uso) | Roteiro para desenhar, associações, relações e código PlantUML |
+| [Diagrama de Casos de Uso](Diagramas-de-Caso-de-Uso) | Roteiro para desenhar, associações, relações e código PlantUML |
 | [Pacote Acesso](UC-Acesso) | UC01–UC02 |
 | [Pacote Monitoramento de Água](UC-Monitoramento-de-Agua) | UC03–UC11 |
 | [Pacote Resíduos](UC-Residuos) | UC12–UC18 |
