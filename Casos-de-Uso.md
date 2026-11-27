@@ -16,6 +16,7 @@ Os requisitos têm precedência sobre o código. Cada associação ator–caso d
 | [Pacote Monitoramento de Água](UC-Monitoramento-de-Agua) | UC03–UC10 |
 | [Pacote Resíduos](UC-Residuos) | UC11–UC17 |
 | [Pacote Conformidade e Indicadores](UC-Conformidade-e-Indicadores) | UC18–UC19 |
+| [Diagrama de Classes](Diagrama-de-Classes) | Modelo conceitual: classes, associações, tipos e código PlantUML |
 
 ## Fontes consideradas
 

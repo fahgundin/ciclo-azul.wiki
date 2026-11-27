@@ -1,0 +1,263 @@
+@startuml ciclo-azul-classes
+' Ciclo Azul (ODS 6) - Diagrama de Classes Conceitual
+' Base: casos de uso UC01-UC19 da wiki e material "Diagrama de Classes Conceitual" (APS/UFMT)
+' Nivel conceitual: sem metodos, sem visibilidade, sem nomes tecnicos.
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam class {
+  BackgroundColor #EAF4FB
+  BorderColor #2B6CB0
+  ArrowColor #2D3748
+  FontSize 13
+  AttributeFontSize 12
+}
+skinparam package {
+  BorderColor #2B6CB0
+  FontSize 13
+}
+hide circle
+hide methods
+hide <<enumeration>> empty members
+hide <<dataType>> empty members
+
+title Ciclo Azul (ODS 6) - Diagrama de Classes Conceitual
+
+package "Acesso" {
+  class Usuario {
+    nome: String
+    email: Email
+    perfil: Perfil
+    ativo: Boolean
+  }
+}
+
+package "Monitoramento de Água" {
+  class UnidadeDataCenter {
+    codigo: String
+    nome: String
+    /consumoAtualLitros: Real [0..1]
+    /ultimaLeituraEm: DateTime [0..1]
+    /situacao: SituacaoMonitoramento
+  }
+  class SensorIoT {
+    identificador: String
+    status: StatusSensor
+    vinculadoEm: DateTime
+  }
+  abstract class LeituraConsumo {
+    dataHora: DateTime
+    consumoLitros: Real
+  }
+  class LeituraAutomatica
+  class LeituraManual {
+    registradaEm: DateTime
+  }
+  class LimiteConsumo {
+    escopo: EscopoLimite
+    valorLitros: Real
+    periodo: PeriodoLimite
+    ativo: Boolean
+  }
+  abstract class Alerta {
+    geradoEm: DateTime
+    mensagem: String
+  }
+  class AlertaLimite {
+    consumoLitros: Real
+    excedenteLitros: Real
+  }
+  class AlertaPrazoDestinacao {
+    diasEmAtraso: Integer
+  }
+  class OportunidadeReuso {
+    tipo: TipoOportunidade
+    descricao: String
+    economiaEstimadaLitros: Real
+    identificadaEm: DateTime
+  }
+}
+
+package "Resíduos" {
+  class TipoResiduo {
+    nome: String
+    classificacao: ClassificacaoResiduo
+    perigoso: Boolean
+  }
+  class LoteResiduo {
+    quantidade: Quantidade
+    dataGeracao: Date
+    prazoDestinacao: Date
+    status: StatusLote
+  }
+  class Destinacao {
+    local: String
+    data: Date
+    quantidade: Quantidade
+    registradaEm: DateTime
+    confirmadaEm: DateTime [0..1]
+    motivoRecusa: String [0..1]
+  }
+  class Comprovante {
+    tipo: TipoComprovante
+    numero: String [0..1]
+    arquivo: Arquivo [0..1]
+  }
+  class EmpresaReceptora {
+    razaoSocial: String
+    cnpj: CNPJ
+  }
+  class LicencaAmbiental {
+    numero: String
+    validade: Date
+  }
+}
+
+package "Conformidade e Indicadores" {
+  class RelatorioConformidade {
+    periodo: Periodo
+    formato: FormatoRelatorio
+    geradoEm: DateTime
+  }
+}
+
+package "Tipos" {
+  class Email <<dataType>> {
+    endereco: String
+  }
+  class CNPJ <<dataType>> {
+    numero: String
+  }
+  class Quantidade <<dataType>> {
+    valor: Real
+    unidade: UnidadeMedida
+  }
+  class Periodo <<dataType>> {
+    inicio: Date
+    fim: Date
+  }
+  class DateTime <<dataType>> {
+    data: Date
+    hora: Time
+  }
+  class Arquivo <<dataType>> {
+    nome: String
+    formato: String
+    tamanhoBytes: Integer
+  }
+
+  enum Perfil <<enumeration>> {
+    ADMINISTRADOR
+    GESTOR_AMBIENTAL
+    OPERADOR
+    DIRETORIA
+  }
+  enum StatusSensor <<enumeration>> {
+    CONECTADO
+    DESCONECTADO
+  }
+  enum SituacaoMonitoramento <<enumeration>> {
+    AO_VIVO
+    SEM_DADOS_RECENTES
+    SEM_DADOS
+  }
+  enum EscopoLimite <<enumeration>> {
+    GERAL
+    UNIDADE
+  }
+  enum PeriodoLimite <<enumeration>> {
+    DIARIO
+    MENSAL
+  }
+  enum TipoOportunidade <<enumeration>> {
+    REUSO
+    REDUCAO
+  }
+  enum ClassificacaoResiduo <<enumeration>> {
+    METAL_PESADO
+    QUIMICO
+    OLEO
+    OUTRO
+  }
+  enum UnidadeMedida <<enumeration>> {
+    KG
+    L
+    T
+  }
+  enum StatusLote <<enumeration>> {
+    PENDENTE_DESTINACAO
+    AGUARDANDO_CONFIRMACAO
+    DESTINADO
+  }
+  enum TipoComprovante <<enumeration>> {
+    MTR
+    CDF
+    NOTA_FISCAL
+    OUTRO
+  }
+  enum FormatoRelatorio <<enumeration>> {
+    PDF
+    CSV
+  }
+}
+
+' ---------- Generalizações
+LeituraAutomatica -up-|> LeituraConsumo
+LeituraManual -up-|> LeituraConsumo
+AlertaLimite -up-|> Alerta
+AlertaPrazoDestinacao -up-|> Alerta
+
+' ---------- Composições (o todo tem multiplicidade 1)
+Destinacao "1" *-- "1..*" Comprovante : comprova <
+EmpresaReceptora "1" *-- "1..*" LicencaAmbiental : detém >
+
+' ---------- Monitoramento de Água
+SensorIoT "0..*" -- "1" UnidadeDataCenter : vinculado a >
+LeituraConsumo "0..*" -- "1" UnidadeDataCenter : refere-se a >
+SensorIoT "1" -- "0..*" LeituraAutomatica : envia >
+Usuario "1" -- "0..*" LeituraManual : registra >
+Usuario "1" -- "0..*" LimiteConsumo : define >
+LimiteConsumo "0..*" -- "0..1" UnidadeDataCenter : aplica-se a >
+LimiteConsumo "1" -- "0..*" AlertaLimite : dispara >
+AlertaLimite "0..*" -- "0..1" UnidadeDataCenter : refere-se a >
+Alerta "0..*" -- "1..* destinatario" Usuario
+OportunidadeReuso "0..*" -- "1" UnidadeDataCenter : refere-se a >
+
+' ---------- Resíduos
+TipoResiduo "1" -- "0..*" LoteResiduo : classifica >
+LoteResiduo "0..*" -- "1" UnidadeDataCenter : gerado em >
+LoteResiduo "1" -- "0..*" Destinacao : recebe >
+Destinacao "0..*" -- "1" EmpresaReceptora : realizada por >
+Destinacao "0..*" -- "1" LicencaAmbiental : amparada por >
+Usuario "1 registrante" -right- "0..*" Destinacao
+Usuario "0..1 confirmador" -down- "0..*" Destinacao
+LoteResiduo "1" -- "0..*" AlertaPrazoDestinacao : origina >
+
+' ---------- Conformidade
+Usuario "1 autor" -- "0..*" RelatorioConformidade
+RelatorioConformidade "0..*" -- "1..*" UnidadeDataCenter : abrange >
+Usuario "0..*" -- "0..*" UnidadeDataCenter : responsável por >
+
+' ---------- Layout (ligações ocultas, só posicionam os tipos embaixo)
+LeituraManual -[hidden]down- Email
+LeituraAutomatica -[hidden]down- Email
+Email -[hidden]right- CNPJ
+CNPJ -[hidden]right- Quantidade
+Quantidade -[hidden]right- Periodo
+Periodo -[hidden]right- Arquivo
+Arquivo -[hidden]right- DateTime
+Email -[hidden]down- Perfil
+Perfil -[hidden]right- StatusSensor
+StatusSensor -[hidden]right- SituacaoMonitoramento
+SituacaoMonitoramento -[hidden]right- EscopoLimite
+EscopoLimite -[hidden]right- PeriodoLimite
+PeriodoLimite -[hidden]right- TipoOportunidade
+Perfil -[hidden]down- ClassificacaoResiduo
+ClassificacaoResiduo -[hidden]right- UnidadeMedida
+UnidadeMedida -[hidden]right- StatusLote
+StatusLote -[hidden]right- TipoComprovante
+TipoComprovante -[hidden]right- FormatoRelatorio
+@enduml
