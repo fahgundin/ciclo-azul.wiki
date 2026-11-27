@@ -96,10 +96,11 @@ Cole o código em [plantuml.com/plantuml](https://www.plantuml.com/plantuml) ou 
 ' Nivel conceitual: sem metodos, sem visibilidade, sem nomes tecnicos.
 
 skinparam shadowing false
+skinparam minClassWidth 170
 skinparam defaultFontName Arial
 skinparam classAttributeIconSize 0
-skinparam nodesep 40
-skinparam ranksep 60
+skinparam nodesep 90
+skinparam ranksep 100
 skinparam class {
   BackgroundColor #EAF4FB
   BorderColor #2B6CB0
@@ -324,12 +325,12 @@ LoteResiduo "0..*" -- "1" UnidadeDataCenter : gerado em >
 LoteResiduo "1" -- "0..*" Destinacao : recebe >
 Destinacao "0..*" -- "1" EmpresaReceptora : realizada por >
 Destinacao "0..*" -- "1" LicencaAmbiental : amparada por >
-Usuario "1 registrante" -right- "0..*" Destinacao
-Usuario "0..1 confirmador" -down- "0..*" Destinacao
+Usuario "registrante\n1" -left- "0..*" Destinacao
+Usuario "confirmador\n0..1" -left- "0..*" Destinacao
 LoteResiduo "1" -- "0..*" AlertaPrazoDestinacao : origina >
 
 ' ---------- Conformidade
-Usuario "1 autor" -- "0..*" RelatorioConformidade
+Usuario "autor\n1" -- "0..*" RelatorioConformidade
 RelatorioConformidade "0..*" -- "1..*" UnidadeDataCenter : abrange >
 Usuario "0..*" -- "0..*" UnidadeDataCenter : responsável por >
 
