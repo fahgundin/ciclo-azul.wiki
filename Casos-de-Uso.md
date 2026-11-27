@@ -17,6 +17,7 @@ Os requisitos têm precedência sobre o código. Cada associação ator–caso d
 | [Pacote Resíduos](UC-Residuos) | UC11–UC17 |
 | [Pacote Conformidade e Indicadores](UC-Conformidade-e-Indicadores) | UC18–UC19 |
 | [Diagrama de Classes](Diagrama-de-Classes) | Modelo conceitual: classes, associações, tipos e código PlantUML |
+| [Diagrama de Estados](Diagrama-de-Estados) | Estados e transições do atributo `status` de `LoteResiduo`, com código PlantUML |
 
 ## Fontes consideradas
 

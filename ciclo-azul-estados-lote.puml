@@ -1,0 +1,33 @@
+@startuml ciclo-azul-estados-lote
+' Ciclo Azul (ODS 6) - Diagrama de Transicao de Estados
+' Atributo: LoteResiduo.status (enumeracao StatusLote)
+' Base: UC12, UC13, UC15 e UC17 da wiki e material "Diagrama de Transicao de Estados" (APS/UFMT)
+
+skinparam shadowing false
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam nodesep 80
+skinparam ranksep 60
+skinparam state {
+  BackgroundColor #EAF4FB
+  BorderColor #2B6CB0
+  FontSize 13
+}
+skinparam ArrowColor #2D3748
+skinparam ArrowFontSize 12
+hide empty description
+
+title Ciclo Azul (ODS 6) - Estados de LoteResiduo.status
+
+state "PENDENTE_DESTINACAO" as Pendente
+state "AGUARDANDO_CONFIRMACAO" as Aguardando
+state "DESTINADO" as Destinado
+
+[*] --> Pendente : registrar lote\n[quantidade > 0]\n/ calcular prazoDestinacao
+Pendente --> Pendente : verificar prazo\n[prazoDestinacao vencido]\n/ gerar AlertaPrazoDestinacao
+Pendente --> Aguardando : registrar destinação\n[dados válidos e resíduo perigoso]\n/ notificar os demais Gestores
+Aguardando --> Pendente : recusar destinação\n[motivo informado]\n/ gravar motivoRecusa
+Pendente --> Destinado : registrar destinação\n[dados válidos e resíduo não perigoso]\n/ incluir lote nos relatórios
+Aguardando --> Destinado : confirmar destinação\n[confirmador diferente do registrante]\n/ registrar confirmadaEm
+Destinado --> [*] : encerrar ciclo do lote
+@enduml
