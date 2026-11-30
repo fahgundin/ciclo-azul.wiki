@@ -26,15 +26,17 @@ Formato da disciplina: `gatilho [condição de guarda] / efeito`.
 
 | De | Para | Gatilho | Guarda | Efeito | Origem |
 | --- | --- | --- | --- | --- | --- |
-| Inicial | `PENDENTE_DESTINACAO` | registrar lote | quantidade > 0 | calcular `prazoDestinacao` | UC12 |
+| Inicial | `PENDENTE_DESTINACAO` | registrar lote | — | — | UC12 |
 | `PENDENTE_DESTINACAO` | `PENDENTE_DESTINACAO` | verificar prazo | `prazoDestinacao` vencido | gerar `AlertaPrazoDestinacao` | UC17, R08 |
-| `PENDENTE_DESTINACAO` | `AGUARDANDO_CONFIRMACAO` | registrar destinação | dados válidos e resíduo perigoso | notificar os demais Gestores | UC13 (FA4), RN04 |
-| `PENDENTE_DESTINACAO` | `DESTINADO` | registrar destinação | dados válidos e resíduo não perigoso | incluir lote nos relatórios | UC13 |
+| `PENDENTE_DESTINACAO` | `AGUARDANDO_CONFIRMACAO` | registrar destinação | comprovante anexado, licença válida e resíduo perigoso | notificar os demais Gestores | UC13 (FA4), RN04 |
+| `PENDENTE_DESTINACAO` | `DESTINADO` | registrar destinação | comprovante anexado, licença válida e resíduo não perigoso | — | UC13 |
 | `AGUARDANDO_CONFIRMACAO` | `PENDENTE_DESTINACAO` | recusar destinação | motivo informado | gravar `motivoRecusa` | UC15 (FA2) |
 | `AGUARDANDO_CONFIRMACAO` | `DESTINADO` | confirmar destinação | confirmador diferente do registrante | registrar `confirmadaEm` | UC15, RN04 |
 | `DESTINADO` | Final | encerrar ciclo do lote | — | — | UC13 (pós-condição) |
 
-**Dados válidos:** campos obrigatórios preenchidos, comprovante anexado (RN01) e licença válida na data da destinação (RN02).
+**Efeito de estado:** `DESTINADO` tem `entry / incluir lote nos relatórios`, executado na chegada ao estado por qualquer um dos dois caminhos.
+
+A licença precisa estar válida na data da destinação (RN02), e o comprovante é obrigatório (RN01).
 
 ## Decisões de modelagem
 
@@ -72,12 +74,13 @@ title Ciclo Azul (ODS 6) - Estados de LoteResiduo.status
 state "PENDENTE_DESTINACAO" as Pendente
 state "AGUARDANDO_CONFIRMACAO" as Aguardando
 state "DESTINADO" as Destinado
+Destinado : entry / incluir lote nos relatórios
 
-[*] --> Pendente : registrar lote\n[quantidade > 0]\n/ calcular prazoDestinacao
+[*] --> Pendente : registrar lote
 Pendente --> Pendente : verificar prazo\n[prazoDestinacao vencido]\n/ gerar AlertaPrazoDestinacao
-Pendente --> Aguardando : registrar destinação\n[dados válidos e resíduo perigoso]\n/ notificar os demais Gestores
+Pendente --> Aguardando : registrar destinação\n[comprovante anexado, licença válida\ne resíduo perigoso]\n/ notificar os demais Gestores
 Aguardando --> Pendente : recusar destinação\n[motivo informado]\n/ gravar motivoRecusa
-Pendente --> Destinado : registrar destinação\n[dados válidos e resíduo não perigoso]\n/ incluir lote nos relatórios
+Pendente --> Destinado : registrar destinação\n[comprovante anexado, licença válida\ne resíduo não perigoso]
 Aguardando --> Destinado : confirmar destinação\n[confirmador diferente do registrante]\n/ registrar confirmadaEm
 Destinado --> [*] : encerrar ciclo do lote
 @enduml
